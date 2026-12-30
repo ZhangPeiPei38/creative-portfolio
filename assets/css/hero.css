@@ -1,17 +1,67 @@
 /* ============================================================
-   首屏：超大标题 + 标签 + CTA + 纸雕视觉 + 滚动提示
+   首屏：实景纸雕空间背景 + 左侧超大标题 + 滚动提示
+   背景图：assets/images/hero-studio.jpg
    ============================================================ */
 
 .hero {
   position: relative;
   min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  display: flex;
   align-items: center;
-  gap: clamp(32px, 4vw, 64px);
+  overflow: hidden;
+}
+
+/* —— 实景背景 —— */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--paper-deep);
+}
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  /* 极缓慢的呼吸推近，减弱动态时自动关闭 */
+  animation: hero-kenburns 18s var(--ease-in-out) infinite alternate;
+}
+@keyframes hero-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.045); }
+}
+
+/* 纸感渐变：左侧托住文字，上下照顾导航与滚动提示 */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 72% at 24% 46%,
+      rgba(242, 238, 231, 0.62) 0%,
+      rgba(242, 238, 231, 0.34) 52%,
+      rgba(242, 238, 231, 0) 100%),
+    linear-gradient(90deg,
+      rgba(242, 238, 231, 0.6) 0%,
+      rgba(242, 238, 231, 0.4) 26%,
+      rgba(242, 238, 231, 0.12) 48%,
+      rgba(242, 238, 231, 0) 64%),
+    linear-gradient(180deg,
+      rgba(242, 238, 231, 0.3) 0%,
+      rgba(242, 238, 231, 0) 15%),
+    linear-gradient(0deg,
+      rgba(242, 238, 231, 0.38) 0%,
+      rgba(242, 238, 231, 0) 23%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: calc(var(--nav-h) + 48px) var(--gutter) 110px;
+  padding: calc(var(--nav-h) + 44px) var(--gutter) 118px;
 }
 
 .hero__eyebrow {
@@ -20,7 +70,7 @@
 }
 
 .hero__title {
-  font-size: clamp(3.3rem, 9vw, 9rem);
+  font-size: clamp(3.3rem, 8.6vw, 8.4rem);
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.035em;
@@ -56,7 +106,7 @@
   margin-top: 8px;
   font-size: 12px;
   letter-spacing: 0.18em;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .hero__cta-row {
@@ -75,6 +125,9 @@
   border: 1px solid var(--accent);
   border-radius: 999px;
   color: var(--accent);
+  background: rgba(248, 245, 239, 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -105,27 +158,11 @@
   color: var(--ink-2);
 }
 
-/* 右侧纸雕场景 */
-.hero__art {
-  position: relative;
-  justify-self: end;
-  width: 100%;
-  max-width: 660px;
-}
-.hero__art svg {
-  width: 100%;
-  height: auto;
-  animation: hero-float 9s ease-in-out infinite;
-}
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-14px) rotate(0.4deg); }
-}
-
-/* 底部滚动提示 */
+/* 底部滚动提示：与居中内容列对齐 */
 .scroll-hint {
   position: absolute;
-  left: var(--gutter);
+  z-index: 2;
+  left: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
   bottom: 30px;
   display: inline-flex;
   align-items: center;
@@ -166,32 +203,34 @@
   letter-spacing: 0.14em;
 }
 
+/* —— 平板与手机：背景转向左侧空墙，加大纸感遮罩 —— */
 @media (max-width: 980px) {
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding-bottom: 90px;
-  }
-  .hero__art {
-    justify-self: center;
-    max-width: 480px;
-    order: -1;
-    margin-bottom: 8px;
+  .hero__bg img { object-position: 34% center; }
+  .hero__scrim {
+    background:
+      radial-gradient(88% 52% at 30% 30%,
+        rgba(242, 238, 231, 0.72) 0%,
+        rgba(242, 238, 231, 0.38) 60%,
+        rgba(242, 238, 231, 0) 100%),
+      linear-gradient(180deg,
+        rgba(242, 238, 231, 0.78) 0%,
+        rgba(242, 238, 231, 0.5) 32%,
+        rgba(242, 238, 231, 0.28) 58%,
+        rgba(242, 238, 231, 0.62) 100%),
+      linear-gradient(90deg,
+        rgba(242, 238, 231, 0.4) 0%,
+        rgba(242, 238, 231, 0) 72%);
   }
   .scroll-hint { display: none; }
 }
 
-@media (max-width: 760px) {
-  /* 小屏把首屏让给标题与标签，装饰场景隐藏（仍可在作品封面看到同款图形） */
-  .hero__art { display: none; }
-  .hero { padding-top: calc(var(--nav-h) + 28px); }
-}
-
 @media (max-width: 560px) {
+  .hero__content { padding-bottom: 84px; }
   .hero__cta-row { gap: 18px; }
+  .hero__tags-en { letter-spacing: 0.12em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__art svg { animation: none; }
+  .hero__bg img { animation: none; }
   .scroll-hint__bar::after { animation: none; transform: scaleY(1); }
 }
