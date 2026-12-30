@@ -1,0 +1,120 @@
+/* ============================================================
+   关于 / 能力 / 联系 / 页脚
+   ============================================================ */
+
+/* —— 关于 —— */
+.about { border-top: 1px solid var(--line); }
+
+.about__statement {
+  margin-top: 26px;
+  max-width: 1080px;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+.about__statement em {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.capability {
+  padding-top: 26px;
+  border-top: 1px solid var(--line-strong);
+}
+.capability__no {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.capability__title {
+  margin: 14px 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.capability__desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+/* —— 联系 —— */
+.contact {
+  border-top: 1px solid var(--line);
+  padding-bottom: clamp(110px, 14vw, 190px);
+}
+.contact__title {
+  margin: 22px 0 40px;
+  font-size: clamp(40px, 7.2vw, 92px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.contact__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.contact__mail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  font-size: clamp(19px, 2.6vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 10px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.contact__mail svg {
+  width: clamp(20px, 2.4vw, 28px);
+  height: auto;
+  transition: transform 0.35s var(--ease-out);
+}
+.contact__mail:hover { color: var(--accent); border-color: var(--accent); }
+.contact__mail:hover svg { transform: translate(4px, -4px); }
+.contact__note {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+}
+
+/* —— 页脚 —— */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+.site-footer__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 30px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+.site-footer__top:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .capabilities { grid-template-columns: 1fr; gap: 36px; }
+}

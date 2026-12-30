@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STUDIO N — Creative Works</title>
+  <meta name="description" content="STUDIO N：视觉设计 / 前端动效 / 创意开发。精选作品与创意项目。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2EEE7'/%3E%3Cpath d='M8 24V8l16 16V8' stroke='%239E3527' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- 样式按模块拆分，改哪块找哪个文件 -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/works.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/detail.css">
+
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#works">跳到作品列表</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="STUDIO N 首页">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M6 26V6l20 20V6" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 26V11" stroke="#9E3527" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>STUDIO N</span>
+    </a>
+
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" type="button"
+            aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+    </button>
+  </header>
+
+  <!-- 移动端菜单 -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
+    <a href="#works"><small>01</small>作品</a>
+    <a href="#about"><small>02</small>关于</a>
+    <a href="#contact"><small>03</small>联系</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ 首屏 ============ -->
+    <section class="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow hero__fade">A<br>CREATIVE<br>STUDIO</p>
+
+        <h1 class="hero__title" aria-label="CREATIVE WORKS">
+          <span class="hero__line"><span class="hero__word">CREATIVE</span></span>
+          <span class="hero__line"><span class="hero__word hero__word--accent">WORKS</span></span>
+        </h1>
+
+        <div class="hero__rule hero__fade"></div>
+
+        <p class="hero__tags-cn hero__fade">视觉设计 / 前端动效 / 创意开发</p>
+        <p class="hero__tags-en hero__fade">
+          VISUAL DESIGN / FRONT-END MOTION / CREATIVE DEVELOPMENT
+        </p>
+
+        <div class="hero__cta-row hero__fade">
+          <a class="hero__cta" href="#works">
+            <span>探索作品集</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <p class="hero__side-note hero__fade">IDEAS<br>IN MOTION</p>
+      </div>
+
+      <div class="hero__art hero__fade" id="heroArt" aria-hidden="true"></div>
+
+      <a class="scroll-hint hero__fade" href="#works" aria-label="向下滚动查看作品">
+        <span class="scroll-hint__bar" aria-hidden="true"></span>
+        <span class="scroll-hint__text">SCROLL<small>向下滚动</small></span>
+      </a>
+    </section>
+
+    <!-- ============ 精选作品（卡片由 projects.js 渲染） ============ -->
+    <section class="works section" id="works">
+      <header class="section-head reveal">
+        <div>
+          <p class="eyebrow">SELECTED WORKS</p>
+          <h2 class="section-head__title">精选作品</h2>
+        </div>
+        <p class="section-head__count" id="workCount">SELECTED PROJECTS</p>
+      </header>
+
+      <div class="works-grid" id="worksGrid">
+        <!-- 作品卡片由 assets/js/works.js 根据
+             assets/content/projects.js 自动生成 -->
+      </div>
+    </section>
+
+    <!-- ============ 关于 ============ -->
+    <section class="about section" id="about">
+      <p class="eyebrow reveal">ABOUT STUDIO N</p>
+      <p class="about__statement reveal">
+        STUDIO N 是一间小型创意工作室，把<em>品牌视觉、前端动效与创意开发</em>
+        缝合成同一种体验。我们相信克制的色彩、准确的节奏，以及每一个像素都有它存在的理由。
+      </p>
+
+      <div class="capabilities">
+        <article class="capability reveal" style="--d:0ms">
+          <p class="capability__no">01</p>
+          <h3 class="capability__title">视觉设计</h3>
+          <p class="capability__desc">品牌识别、展览主视觉、编辑排版与包装，用最少的色相建立清晰记忆点。</p>
+        </article>
+        <article class="capability reveal" style="--d:90ms">
+          <p class="capability__no">02</p>
+          <h3 class="capability__title">前端动效</h3>
+          <p class="capability__desc">原生 HTML / CSS / JavaScript 与 GSAP，逐字入场、滚动反馈与圆形遮罩转场。</p>
+        </article>
+        <article class="capability reveal" style="--d:180ms">
+          <p class="capability__no">03</p>
+          <h3 class="capability__title">创意开发</h3>
+          <p class="capability__desc">从设计稿到可部署的静态站点，内容与样式拆分管理，后续替换作品零成本。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 联系 ============ -->
+    <section class="contact section" id="contact">
+      <p class="eyebrow reveal">CONTACT</p>
+      <h2 class="contact__title reveal">
+        有想法想一起完成？<br>
+        <em>让它落地成形。</em>
+      </h2>
+      <!-- TODO: 替换为真实邮箱 -->
+      <a class="contact__mail reveal" href="mailto:hello@studion.example">
+        hello@studion.example
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© <span id="year">2026</span> STUDIO N · ALL RIGHTS RESERVED</span>
+      <a class="site-footer__top" href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ 项目详情圆形遮罩层 ============ -->
+  <div class="case" id="case" role="dialog" aria-modal="true"
+       aria-labelledby="caseTitle" hidden>
+    <div class="case__clip" id="caseClip">
+      <div class="case__inner" id="caseBody"></div>
+    </div>
+    <button class="case__close" id="caseClose" type="button" aria-label="关闭项目详情">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/>
+      </svg>
+      <span>关闭</span>
+    </button>
+  </div>
+
+  <!-- 脚本顺序：依赖在前 -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/content/projects.js"></script>
+  <script src="assets/js/cover-art.js"></script>
+  <script src="assets/js/reveal.js"></script>
+  <script src="assets/js/detail.js"></script>
+  <script src="assets/js/works.js"></script>
+  <script src="assets/js/intro.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* ============================================================
+   精选作品网格：封面 + 项目名 + 类别
+   hover：微抬起、封面缓慢放大、底部细线生长
+   ============================================================ */
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 72px) clamp(20px, 3vw, 44px);
+}
+
+.work-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  border-radius: var(--radius-lg);
+}
+
+.work-card__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--paper-deep);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+.work-card__cover svg,
+.work-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+.work-card__cover::after {
+  /* 纸张统一颗粒 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.work-card:hover .work-card__cover,
+.work-card:focus-visible .work-card__cover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-lift);
+}
+.work-card:hover .work-card__cover svg,
+.work-card:hover .work-card__cover img {
+  transform: scale(1.05);
+}
+
+.work-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.work-card__meta span:last-child { text-align: right; }
+
+.work-card__title {
+  display: block;
+  margin-top: 9px;
+  font-size: clamp(23px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+}
+.work-card:hover .work-card__title { color: var(--accent); }
+
+.work-card__sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--ink-2);
+  letter-spacing: 0.04em;
+}
+
+.work-card__line {
+  position: relative;
+  display: block;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--line);
+  overflow: hidden;
+}
+.work-card__line i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+.work-card:hover .work-card__line i,
+.work-card:focus-visible .work-card__line i { transform: scaleX(1); }
+
+@media (max-width: 760px) {
+  .works-grid { grid-template-columns: 1fr; gap: 44px; }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .section-head__count { padding-bottom: 0; }
+}

@@ -1,0 +1,8 @@
+# 本地预览截图与系统文件
+preview/
+Thumbs.db
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
